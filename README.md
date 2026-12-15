@@ -17,3 +17,13 @@ Mở RadiAntAI.exe một lần và để chạy, có thể thu nhỏ. Mở một
 • Ctrl + Shift + F11 lấy tất cả series đang mở của cùng một lần chụp.
 Không chuyển cửa sổ trong lúc RadiAnt mở Export. Ứng dụng chọn DICOM và thư mục tạm, tự xuất và nạp ảnh. Lựa chọn xuất gần nhất của RadiAnt có thể thay đổi. Chọn Ca mới hoặc thoát ứng dụng bình thường để dọn tệp tạm. Nếu ứng dụng bị buộc đóng, có thể còn thư mục RadiAntAI- trong %TEMP%. Cả hai ứng dụng nên chạy cùng mức quyền Windows. Nếu giao diện RadiAnt thay đổi, dùng cách thủ công bên dưới.
 Thao tác nhập không tự gửi dữ liệu lên OpenAI. Xem trước, kiểm tra khử định danh và chọn gửi ảnh khi cần.
+
+## NIfTI 3D thử nghiệm
+
+Chọn một series CT hoặc MRI đơn khung bằng Ctrl+Shift+F10. Cần đủ tọa độ, hướng và khoảng cách lát đều. Không hỗ trợ trộn nhiều series, nhiều pha, nhiều thời điểm hoặc DICOM đa khung. Không bảo đảm phát hiện mọi lát thiếu. Số ảnh xem trước là vị trí trong ứng dụng, có thể khác vị trí trong RadiAnt.
+
+- Lưu .nii.gz chuyển đổi tại máy. Không gửi dữ liệu đi. Khối có thể còn hình khuôn mặt hoặc chữ ghi trên pixel. Lưu và xử lý như dữ liệu nhạy cảm.
+- Thử NIfTI dùng API key gửi khối ngẫu nhiên nhỏ để kiểm tra Code Interpreter. Không gửi ảnh hay ghi chú hiện tại.
+- Gửi NIfTI 3D dùng API key với gpt-6.3-astra và môi trường Code Interpreter 4 GB tính phí riêng. ChatGPT OAuth không hỗ trợ đường này. Không tự chuyển tài khoản. Chỉ gửi dữ liệu đã khử định danh và được phép xử lý. Nút này gửi toàn bộ volume.nii trong ZIP và ghi chú sau khi xác nhận, độc lập với tùy chọn PNG. Ứng dụng yêu cầu xóa môi trường Python khi xong, có thể không thành công nếu gián đoạn. Không đảm bảo xóa nhật ký dịch vụ.
+
+Đường truyền thực tế đến OpenAI cần kiểm tra bằng nút Thử NIfTI trên tài khoản của bạn. Đối chiếu SHA-256 chỉ xác nhận các byte voxel đã được đọc. Không xác nhận mọi lát được quan sát. Đây là phần mềm nghiên cứu, không dùng để chẩn đoán hay loại trừ bệnh. Phần kết luận chỉ dựa trên ghi chú bác sĩ.

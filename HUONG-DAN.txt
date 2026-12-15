@@ -1,4 +1,4 @@
-RadiAnt AI Assistant | Windows x64 | Bản thử nghiệm 0.4.0
+RadiAnt AI Assistant | Windows x64 | Bản thử nghiệm 0.5.0
 Sau khi đăng nhập ChatGPT, chọn model và mức suy luận tại màn hình chính. Nhấn Tải lại model để cập nhật. Mặc định dùng thiết lập của model. Khi máy chủ không cung cấp các mức, chỉ có Mặc định. Nếu giờ Windows sai, vào Ngày & giờ và chọn Đồng bộ ngay trước khi đăng nhập lại.
 Ứng dụng độc lập, không phải sản phẩm của Medixant hoặc OpenAI. Chỉ dùng dữ liệu giả lập hoặc đã khử định danh, được phép xử lý cho nghiên cứu. Không sử dụng kết quả để chẩn đoán hay điều trị.
 
@@ -8,6 +8,16 @@ Chọn Tài khoản & model.
 • ChatGPT > Đăng nhập bằng ChatGPT. Xác nhận trong trình duyệt, cấp quyền sử dụng gói nếu có. Trở lại ứng dụng. Chọn model phù hợp với quyền được cấp. Hạn mức và tín dụng theo gói. Nếu muốn kết thúc phiên, chọn Đăng xuất. Có thể ngắt kết nối trong cài đặt ChatGPT.
 • API key > nhập khóa riêng > chọn lưu nếu muốn > Áp dụng. API tính phí riêng. Bỏ chọn lưu và xóa ô khóa rồi Áp dụng để quên khóa.
 Ứng dụng dùng trực tiếp api.openai.com, không cần 9Router. Không tự chuyển giữa hai nguồn. Đăng nhập ChatGPT sử dụng OAuth PKCE với cổng nội bộ tạm thời. Chỉ hỗ trợ một đăng ký ChatGPT trên mỗi hồ sơ Windows. Thông tin cấu hình được bảo vệ bằng Windows DPAPI ở %LOCALAPPDATA%\RadiAntAI\settings.bin. Không chia sẻ tệp này.
+
+## NIfTI 3D thử nghiệm
+
+Chọn một series CT hoặc MRI đơn khung bằng Ctrl+Shift+F10. Cần đủ tọa độ, hướng và khoảng cách lát đều. Không hỗ trợ trộn nhiều series, nhiều pha, nhiều thời điểm hoặc DICOM đa khung. Không bảo đảm phát hiện mọi lát thiếu. Số ảnh xem trước là vị trí trong ứng dụng, có thể khác vị trí trong RadiAnt.
+
+- Lưu .nii.gz chuyển đổi tại máy. Không gửi dữ liệu đi. Khối có thể còn hình khuôn mặt hoặc chữ ghi trên pixel. Lưu và xử lý như dữ liệu nhạy cảm.
+- Thử NIfTI dùng API key gửi khối ngẫu nhiên nhỏ để kiểm tra Code Interpreter. Không gửi ảnh hay ghi chú hiện tại.
+- Gửi NIfTI 3D dùng API key với gpt-6.3-astra và môi trường Code Interpreter 4 GB tính phí riêng. ChatGPT OAuth không hỗ trợ đường này. Không tự chuyển tài khoản. Chỉ gửi dữ liệu đã khử định danh và được phép xử lý. Nút này gửi toàn bộ volume.nii trong ZIP và ghi chú sau khi xác nhận, độc lập với tùy chọn PNG. Ứng dụng yêu cầu xóa môi trường Python khi xong, có thể không thành công nếu gián đoạn. Không đảm bảo xóa nhật ký dịch vụ.
+
+Đường truyền thực tế đến OpenAI cần kiểm tra bằng nút Thử NIfTI trên tài khoản của bạn. Đối chiếu SHA-256 chỉ xác nhận các byte voxel đã được đọc. Không xác nhận mọi lát được quan sát. Đây là phần mềm nghiên cứu, không dùng để chẩn đoán hay loại trừ bệnh. Phần kết luận chỉ dựa trên ghi chú bác sĩ.
 
 NHẬP TỰ ĐỘNG TỪ RADIANT 2026.1
 Mở RadiAntAI.exe một lần và để chạy, có thể thu nhỏ. Mở một ca trong RadiAnt, đặt con trỏ vào ảnh và nhấn rồi thả tổ hợp phím.
@@ -31,7 +41,3 @@ Tài liệu
 https://developers.openai.com/siwc/token-sharing-open-source/
 https://developers.openai.com/api/docs/guides/images-vision
 https://developers.openai.com/api/docs/guides/your-data
-
-
-
-
