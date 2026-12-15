@@ -1,0 +1,27 @@
+RadiAnt AI Assistant | Windows x64 | Bản thử nghiệm 0.2.0
+Sau khi đăng nhập ChatGPT, chọn model và mức suy luận tại màn hình chính. Nhấn Tải lại model để cập nhật. Mặc định dùng thiết lập của model. Khi máy chủ không cung cấp các mức, chỉ có Mặc định. Nếu giờ Windows sai, vào Ngày & giờ và chọn Đồng bộ ngay trước khi đăng nhập lại.
+Ứng dụng độc lập, không phải sản phẩm của Medixant hoặc OpenAI. Chỉ dùng dữ liệu giả lập hoặc đã khử định danh, được phép xử lý cho nghiên cứu. Không sử dụng kết quả để chẩn đoán hay điều trị.
+
+KHỞI ĐỘNG
+Mở RadiAntAI.exe. Tệp chưa có chứng thư Windows Authenticode. Ứng dụng kiểm tra GitHub khi mở, xác minh chữ ký Ed25519 và mã SHA-256 trước khi chạy bản mới. Khi mất mạng, ứng dụng dùng bản đã xác minh trên máy. Mỗi người sử dụng một tài khoản Windows riêng. Không chạy đồng thời nhiều phiên.
+Chọn Tài khoản & model.
+• ChatGPT > Đăng nhập bằng ChatGPT. Xác nhận trong trình duyệt, cấp quyền sử dụng gói nếu có. Trở lại ứng dụng. Chọn model phù hợp với quyền được cấp. Hạn mức và tín dụng theo gói. Nếu muốn kết thúc phiên, chọn Đăng xuất. Có thể ngắt kết nối trong cài đặt ChatGPT.
+• API key > nhập khóa riêng > chọn lưu nếu muốn > Áp dụng. API tính phí riêng. Bỏ chọn lưu và xóa ô khóa rồi Áp dụng để quên khóa.
+Ứng dụng dùng trực tiếp api.openai.com, không cần 9Router. Không tự chuyển giữa hai nguồn. Đăng nhập ChatGPT sử dụng OAuth PKCE với cổng nội bộ tạm thời. Chỉ hỗ trợ một đăng ký ChatGPT trên mỗi hồ sơ Windows. Thông tin cấu hình được bảo vệ bằng Windows DPAPI ở %LOCALAPPDATA%\RadiAntAI\settings.bin. Không chia sẻ tệp này.
+
+NHẬP ẢNH
+1. Ảnh hiện tại. Trong RadiAnt ẩn thông tin, nhấn Ctrl+C trên ảnh, sau đó nhấn Ảnh hiện tại trong ứng dụng và kiểm tra đúng ảnh. Clipboard có thể lưu lịch sử hoặc đồng bộ. Không sao chép ảnh có thông tin nhận dạng.
+2. Current series. Trong RadiAnt nhấn Ctrl+E, chọn Current series và DICOM. Xuất vào thư mục trống. Nhấn Current series trong ứng dụng, chọn thư mục đó. Nếu có nhiều series, chọn theo số series.
+3. Tất cả series. Ctrl+E > All opened series > DICOM. Xuất riêng một lần chụp vào thư mục trống, chọn Tất cả series. Chỉ bao gồm series đã xuất. Ứng dụng từ chối thư mục có nhiều StudyInstanceUID. Kiểm tra số ảnh, tệp bị bỏ qua và thứ tự. Kéo thanh trượt hoặc lăn chuột để xem trước.
+Ảnh DICOM được sắp theo InstanceNumber, đường dẫn rồi chỉ số khung. Dùng thiết lập hiển thị đầu tiên trong tệp nếu có. Cửa sổ, mặt phẳng, phép đo và xử lý đặc thù của RadiAnt có thể khác. Không hỗ trợ đầy đủ mọi codec, DICOM nâng cao và cửa sổ riêng theo khung. Không thay đổi tệp nguồn.
+
+GỬI VÀ SOẠN THẢO
+Mặc định chỉ gửi ghi chú đã khử định danh. Tùy chọn gửi ảnh sẽ gửi mọi khung trong lựa chọn dưới dạng PNG tối đa 1536 px cạnh dài, không gửi tệp DICOM gốc. Có kèm loại máy, số series và thứ tự ảnh. Kiểm tra mọi pixel, chữ ghi trên ảnh và ghi chú trước khi xác nhận. Cờ BurnedInAnnotation=YES bị chặn cho DICOM, nhưng không có cờ không đảm bảo an toàn. Không có OCR tự xóa thông tin. Không gửi dữ liệu nhận dạng bệnh nhân.
+Mỗi nhóm tối đa 20 ảnh, sau đó thêm một yêu cầu tổng hợp văn bản. Không phân tích thể tích 3D. Ca lớn có thể tốn nhiều phí, vượt ngữ cảnh, lỗi mạng hoặc hạn mức. Khi dừng hay gặp lỗi, yêu cầu đã gửi vẫn có thể tính phí và không thể thu hồi. store=false không đồng nghĩa với không lưu mọi nhật ký dịch vụ.
+Kết luận chỉ dựa trên ghi chú bác sĩ. Quan sát từ ảnh nằm trong phụ lục nghiên cứu. Kiểm tra lại từng dòng trước khi sao chép hoặc lưu TXT. Chọn Ca mới để xóa nội dung trên màn hình. Tự quản lý thư mục xuất, clipboard và báo cáo đã lưu.
+Tài liệu
+https://developers.openai.com/siwc/token-sharing-open-source/
+https://developers.openai.com/api/docs/guides/images-vision
+https://developers.openai.com/api/docs/guides/your-data
+
+
