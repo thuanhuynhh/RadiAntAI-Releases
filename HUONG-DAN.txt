@@ -1,4 +1,4 @@
-RadiAnt AI Assistant | Windows x64 | Bản thử nghiệm 0.2.0
+RadiAnt AI Assistant | Windows x64 | Bản thử nghiệm 0.3.0
 Sau khi đăng nhập ChatGPT, chọn model và mức suy luận tại màn hình chính. Nhấn Tải lại model để cập nhật. Mặc định dùng thiết lập của model. Khi máy chủ không cung cấp các mức, chỉ có Mặc định. Nếu giờ Windows sai, vào Ngày & giờ và chọn Đồng bộ ngay trước khi đăng nhập lại.
 Ứng dụng độc lập, không phải sản phẩm của Medixant hoặc OpenAI. Chỉ dùng dữ liệu giả lập hoặc đã khử định danh, được phép xử lý cho nghiên cứu. Không sử dụng kết quả để chẩn đoán hay điều trị.
 
@@ -9,7 +9,15 @@ Chọn Tài khoản & model.
 • API key > nhập khóa riêng > chọn lưu nếu muốn > Áp dụng. API tính phí riêng. Bỏ chọn lưu và xóa ô khóa rồi Áp dụng để quên khóa.
 Ứng dụng dùng trực tiếp api.openai.com, không cần 9Router. Không tự chuyển giữa hai nguồn. Đăng nhập ChatGPT sử dụng OAuth PKCE với cổng nội bộ tạm thời. Chỉ hỗ trợ một đăng ký ChatGPT trên mỗi hồ sơ Windows. Thông tin cấu hình được bảo vệ bằng Windows DPAPI ở %LOCALAPPDATA%\RadiAntAI\settings.bin. Không chia sẻ tệp này.
 
-NHẬP ẢNH
+NHẬP TỰ ĐỘNG TỪ RADIANT 2026.1
+Mở RadiAntAI.exe một lần và để chạy, có thể thu nhỏ. Mở một ca trong RadiAnt, đặt con trỏ vào ảnh và nhấn rồi thả tổ hợp phím.
+• Ctrl + Shift + F9 lấy ảnh hiện tại qua clipboard. Thao tác này thay nội dung clipboard.
+• Ctrl + Shift + F10 lấy series hiện tại.
+• Ctrl + Shift + F11 lấy tất cả series đang mở của cùng một lần chụp.
+Không chuyển cửa sổ trong lúc RadiAnt mở Export. Ứng dụng chọn DICOM và thư mục tạm, tự xuất và nạp ảnh. Lựa chọn xuất gần nhất của RadiAnt có thể thay đổi. Chọn Ca mới hoặc thoát ứng dụng bình thường để dọn tệp tạm. Nếu ứng dụng bị buộc đóng, có thể còn thư mục RadiAntAI- trong %TEMP%. Cả hai ứng dụng nên chạy cùng mức quyền Windows. Nếu giao diện RadiAnt thay đổi, dùng cách thủ công bên dưới.
+Thao tác nhập không tự gửi dữ liệu lên OpenAI. Xem trước, kiểm tra khử định danh và chọn gửi ảnh khi cần.
+
+NHẬP ẢNH THỦ CÔNG
 1. Ảnh hiện tại. Trong RadiAnt ẩn thông tin, nhấn Ctrl+C trên ảnh, sau đó nhấn Ảnh hiện tại trong ứng dụng và kiểm tra đúng ảnh. Clipboard có thể lưu lịch sử hoặc đồng bộ. Không sao chép ảnh có thông tin nhận dạng.
 2. Current series. Trong RadiAnt nhấn Ctrl+E, chọn Current series và DICOM. Xuất vào thư mục trống. Nhấn Current series trong ứng dụng, chọn thư mục đó. Nếu có nhiều series, chọn theo số series.
 3. Tất cả series. Ctrl+E > All opened series > DICOM. Xuất riêng một lần chụp vào thư mục trống, chọn Tất cả series. Chỉ bao gồm series đã xuất. Ứng dụng từ chối thư mục có nhiều StudyInstanceUID. Kiểm tra số ảnh, tệp bị bỏ qua và thứ tự. Kéo thanh trượt hoặc lăn chuột để xem trước.
@@ -23,5 +31,6 @@ Tài liệu
 https://developers.openai.com/siwc/token-sharing-open-source/
 https://developers.openai.com/api/docs/guides/images-vision
 https://developers.openai.com/api/docs/guides/your-data
+
 
 
